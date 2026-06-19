@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offers Hub – Real Company Careers</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- Google Font: Inter (clean fallback for Math Sans) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ----- Design System: Color Palette & Font ----- */
+        :root {
+            --color-dark: #363636;
+            --color-primary: #242f40;
+            --color-accent: #cca43b;
+            --color-light: #e5e5e5;
+            --color-white: #ffffff;
+            --font-family: 'Math Sans', 'Latin Modern Math', 'CMU Sans Serif', 'Inter', 'Arial', sans-serif;
+            
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 16px rgba(36, 47, 64, 0.10);
+            --shadow-lg: 0 8px 30px rgba(36, 47, 64, 0.15);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--color-light);
+            color: var(--color-dark);
+            padding-bottom: 3rem;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ----- Header ----- */
+        .portal-header {
+            background: var(--color-primary);
+            padding: 1.5rem 0 2rem 0;
+            border-bottom: 5px solid var(--color-accent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portal-header h1 {
+            font-weight: 700;
+            font-size: 1.75rem;
+            letter-spacing: -0.5px;
+            color: var(--color-white);
+            margin: 0;
+        }
+
+        .portal-header h1 i {
+            color: var(--color-accent);
+            margin-right: 0.5rem;
+        }
+
+        .portal-header .tagline {
+            color: rgba(255, 255, 255, 0.75);
+            font-weight: 400;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* ----- Search Bar ----- */
+        .search-section {
+            background: var(--color-white);
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--color-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .search-wrapper {
+            position: relative;
+        }
+
+        .search-wrapper .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-primary);
+            font-size: 1rem;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        .search-wrapper .form-control {
+            height: 56px;
+            padding-left: 3rem;
+            padding-right: 1.5rem;
+            font-size: 1rem;
+            border-radius: var(--radius);
+            border: 2px solid var(--color-primary);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background-color: var(--color-white);
+            font-weight: 500;
+            font-family: var(--font-family);
+            color: var(--color-dark);
+        }
+
+        .search-wrapper .form-control:focus {
+            border-color: var(--color-accent);
+            box-shadow: 0 0 0 4px rgba(204, 164, 59, 0.20);
+            background-color: #fff;
+        }
+
+        .search-wrapper .form-control::placeholder {
+            color: var(--color-dark);
+            font-weight: 400;
+            opacity: 0.5;
+        }
+
+        /* ----- Filter Panel ----- */
+        .filter-panel {
+            background: var(--color-white);
+            border-radius: var(--radius);
+            padding: 1.5rem 1.25rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--color-light);
+            transition: box-shadow 0.2s;
+        }
+
+        .filter-panel:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .filter-panel .filter-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .filter-panel .filter-header h5 {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--color-primary);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-panel .filter-header h5 i {
+            color: var(--color-accent);
+        }
+
+        .filter-panel .clear-btn {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--color-accent);
+            background: transparent;
+            border: none;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            transition: background 0.15s;
+            cursor: pointer;
+        }
+
+        .filter-panel .clear-btn:hover {
+            background: rgba(204, 164, 59, 0.10);
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 0.5rem 1rem;
+        }
+
+        .category-grid .form-check {
+            padding-left: 1.75rem;
+            margin: 0;
+            min-height: auto;
+        }
+
+        .category-grid .form-check-input {
+            width: 1.05rem;
+            height: 1.05rem;
+            margin-top: 0.12rem;
+            border-color: var(--color-primary);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .category-grid .form-check-input:checked {
+            background-color: var(--color-accent);
+            border-color: var(--color-accent);
+        }
+
+        .category-grid .form-check-input:focus {
+            box-shadow: 0 0 0 3px rgba(204, 164, 59, 0.25);
+            border-color: var(--color-accent);
+        }
+
+        .category-grid .form-check-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--color-dark);
+            cursor: pointer;
+            user-select: none;
+            padding-top: 0.05rem;
+        }
+
+        .category-grid .form-check-label:hover {
+            color: var(--color-primary);
+        }
+
+        /* ----- Results Bar ----- */
+        .results-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .results-bar .count-badge {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--color-dark);
+            background: var(--color-white);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            border: 1px solid var(--color-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .results-bar .count-badge span {
+            color: var(--color-accent);
+            font-weight: 700;
+        }
+
+        .results-bar .active-filters {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .results-bar .active-filter-tag {
+            background: var(--color-accent);
+            color: var(--color-primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            border: 1px solid transparent;
+            transition: all 0.15s;
+        }
+
+        .results-bar .active-filter-tag .remove-tag {
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.15s;
+            font-size: 0.7rem;
+            color: var(--color-primary);
+        }
+
+        .results-bar .active-filter-tag .remove-tag:hover {
+            opacity: 1;
+        }
+
+        /* ----- Job Cards ----- */
+        .job-card {
+            background: var(--color-white);
+            border-radius: var(--radius-sm);
+            padding: 1.25rem 1.5rem;
+            border-left: 6px solid var(--color-accent);
+            box-shadow: var(--shadow-sm);
+            transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+            margin-bottom: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem 1.5rem;
+        }
+
+        .job-card:hover {
+            border-left-color: var(--color-primary);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .job-card .job-info {
+            flex: 1 1 220px;
+            min-width: 0;
+        }
+
+        .job-card .job-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--color-primary);
+            margin: 0 0 0.2rem 0;
+            line-height: 1.3;
+        }
+
+        .job-card .job-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.3rem 1rem;
+            font-size: 0.85rem;
+            color: var(--color-dark);
+        }
+
+        .job-card .job-meta .company {
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .job-card .job-meta .category-badge {
+            background: var(--color-light);
+            color: var(--color-primary);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.15rem 0.7rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .job-card .job-action {
+            flex: 0 0 auto;
+            margin-left: auto;
+        }
+
+        .job-card .job-action .btn-apply {
+            background: var(--color-accent);
+            color: var(--color-primary);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 0.45rem 1.25rem;
+            border-radius: 50px;
+            border: none;
+            transition: background 0.2s, color 0.2s, transform 0.1s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .job-card .job-action .btn-apply:hover {
+            background: #b8922f;
+            color: var(--color-white);
+            transform: scale(1.02);
+        }
+
+        .job-card .job-action .btn-apply i {
+            font-size: 0.75rem;
+        }
+
+        /* ----- No Results ----- */
+        .no-results {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--color-dark);
+            background: var(--color-white);
+            border-radius: var(--radius);
+            border: 1px dashed var(--color-light);
+        }
+
+        .no-results i {
+            font-size: 3rem;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+            opacity: 0.6;
+        }
+
+        .no-results h5 {
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        /* ----- Responsive Tweaks ----- */
+        @media (max-width: 768px) {
+            .portal-header {
+                padding: 1rem 0 1.25rem 0;
+            }
+            .portal-header h1 {
+                font-size: 1.4rem;
+            }
+            .portal-header .tagline {
+                font-size: 0.8rem;
+            }
+            .search-wrapper .form-control {
+                height: 48px;
+                font-size: 0.9rem;
+                padding-left: 2.6rem;
+            }
+            .filter-panel {
+                padding: 1rem;
+            }
+            .category-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 0.35rem 0.75rem;
+            }
+            .category-grid .form-check-label {
+                font-size: 0.8rem;
+            }
+            .job-card {
+                padding: 1rem;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.5rem;
+            }
+            .job-card .job-action {
+                margin-left: 0;
+                width: 100%;
+            }
+            .job-card .job-action .btn-apply {
+                width: 100%;
+                justify-content: center;
+            }
+            .results-bar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.5rem;
+            }
+            .results-bar .active-filters {
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .category-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.25rem 0.5rem;
+            }
+            .filter-panel .filter-header h5 {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* ----- Scroll & Misc ----- */
+        .filter-scroll {
+            max-height: 220px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .filter-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .filter-scroll::-webkit-scrollbar-track {
+            background: var(--color-light);
+            border-radius: 8px;
+        }
+
+        .filter-scroll::-webkit-scrollbar-thumb {
+            background: var(--color-accent);
+            border-radius: 8px;
+        }
+
+        .filter-scroll::-webkit-scrollbar-thumb:hover {
+            background: #b8922f;
+        }
+
+        @media (min-width: 992px) {
+            .filter-sticky {
+                position: sticky;
+                top: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================ -->
+    <!-- HEADER                                                        -->
+    <!-- ============================================================ -->
+    <header class="portal-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1><i class="fas fa-gift"></i> Offers Hub</h1>
+                    <p class="tagline">Discover career opportunities at top service companies</p>
+                </div>
+                <div class="col-md-4 text-md-end mt-2 mt-md-0">
+                    <span class="badge bg-light text-dark opacity-75 px-3 py-2 rounded-pill" style="background: var(--color-accent) !important; color: var(--color-primary) !important; font-weight: 700;">
+                        <i class="fas fa-users me-1"></i> 55+ companies
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- SEARCH BAR                                                    -->
+    <!-- ============================================================ -->
+    <section class="search-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="search-wrapper">
+                        <span class="search-icon"><i class="fas fa-search"></i></span>
+                        <input
+                        type="text"
+                        id="searchInput"
+                        class="form-control"
+                        placeholder="Search by job title, company, or description…"
+                        aria-label="Search jobs"
+                        autocomplete="off"
+                        />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- MAIN CONTENT                                                  -->
+    <!-- ============================================================ -->
+    <main class="container mt-4">
+        <div class="row g-4">
+            <!-- ----- FILTER SIDEBAR ----- -->
+            <div class="col-lg-3">
+                <aside class="filter-panel filter-sticky" id="filterPanel">
+                    <div class="filter-header">
+                        <h5><i class="fas fa-sliders-h"></i> Filters</h5>
+                        <button class="clear-btn" id="clearAllBtn" title="Clear all filters">
+                            <i class="fas fa-times-circle"></i> Clear all
+                        </button>
+                    </div>
+                    <div class="filter-scroll" id="categoryFilterContainer">
+                        <div id="categoryCheckboxes" class="category-grid"></div>
+                    </div>
+                    <hr class="my-3" />
+                    <div class="d-flex align-items-center gap-2 text-muted small" style="color: var(--color-dark) !important; opacity: 0.6;">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Select one or more categories</span>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- ----- JOB LISTINGS ----- -->
+            <div class="col-lg-9">
+                <div class="results-bar" id="resultsBar">
+                    <div class="count-badge" id="resultCount">
+                        <span id="countNumber">0</span> opportunities found
+                    </div>
+                    <div class="active-filters" id="activeFilterTags"></div>
+                </div>
+                <div id="jobListContainer"></div>
+                <div class="no-results d-none" id="noResultsMessage">
+                    <i class="fas fa-search"></i>
+                    <h5>No opportunities match your criteria</h5>
+                    <p class="text-muted" style="color: var(--color-dark) !important; opacity: 0.6;">Try adjusting your search or filter selections.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ============================================================ -->
+    <!-- JAVASCRIPT                                                    -->
+    <!-- ============================================================ -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ------------------------------------------------------------
+            // 1.  COMPANY URLS – extracted from your provided list
+            // ------------------------------------------------------------
+            const COMPANY_URLS = {
+                'Tata Consultancy Services': 'https://www.tcs.com/careers',
+                'Infosys': 'https://www.infosys.com/careers/',
+                'Wipro': 'https://careers.wipro.com',
+                'HCLTech': 'https://www.hcltech.com/careers',
+                'Tech Mahindra': 'https://careers.techmahindra.com',
+                'Accenture': 'https://www.accenture.com/in-en/careers',
+                'Cognizant': 'https://careers.cognizant.com',
+                'Capgemini': 'https://www.capgemini.com/careers',
+                'DXC Technology': 'https://careers.dxc.com',
+                'Kyndryl': 'https://www.kyndryl.com/in/en/careers',
+                'LTIMindtree': 'https://www.ltimindtree.com/careers',
+                'Mphasis': 'https://www.mphasis.com/home/careers.html',
+                'Persistent Systems': 'https://www.persistent.com/careers',
+                'Birlasoft': 'https://www.birlasoft.com/careers',
+                'Coforge': 'https://www.coforge.com/careers',
+                'Hexaware Technologies': 'https://hexaware.com/careers',
+                'Zensar Technologies': 'https://www.zensar.com/careers',
+                'Sonata Software': 'https://www.sonata-software.com/careers',
+                'Virtusa': 'https://www.virtusa.com/careers',
+                'UST': 'https://www.ust.com/en/careers',
+                'EPAM Systems': 'https://www.epam.com/careers',
+                'GlobalLogic': 'https://www.globallogic.com/careers',
+                'Thoughtworks': 'https://www.thoughtworks.com/careers',
+                'IBM Consulting': 'https://www.ibm.com/careers',
+                'Deloitte': 'https://www2.deloitte.com/global/en/careers.html',
+                'EY': 'https://www.ey.com/en_in/careers',
+                'PwC': 'https://www.pwc.com/gx/en/careers.html',
+                'KPMG': 'https://kpmg.com/careers',
+                'McKinsey & Company': 'https://www.mckinsey.com/careers',
+                'Boston Consulting Group': 'https://careers.bcg.com',
+                'Bain & Company': 'https://www.bain.com/careers',
+                'Genpact': 'https://www.genpact.com/careers',
+                'Concentrix': 'https://careers.concentrix.com',
+                'Teleperformance': 'https://www.teleperformance.com/careers',
+                'Foundever': 'https://jobs.foundever.com',
+                'Sutherland': 'https://www.sutherlandglobal.com/careers',
+                'WNS Global Services': 'https://www.wns.com/careers',
+                'EXL Service': 'https://www.exlservice.com/careers',
+                'Firstsource': 'https://www.firstsource.com/careers',
+                'HGS': 'https://hgs.cx/careers',
+                'TaskUs': 'https://www.taskus.com/careers',
+                'Movate': 'https://www.movate.com/careers',
+                'NTT DATA': 'https://careers.nttdata.com',
+                'Fujitsu': 'https://global.fujitsu/en/careers',
+                'Atos': 'https://atos.net/en/careers',
+                'CGI': 'https://www.cgi.com/en/careers',
+                'Slalom': 'https://www.slalom.com/careers',
+                'Rackspace Technology': 'https://www.rackspace.com/careers',
+                'Publicis Sapient': 'https://www.publicissapient.com/careers',
+                'Perficient': 'https://www.perficient.com/careers',
+                'Protiviti': 'https://www.protiviti.com/careers',
+                'Amdocs': 'https://www.amdocs.com/careers',
+                'Nagarro': 'https://www.nagarro.com/en/careers',
+                'Tata Technologies': 'https://www.tatatechnologies.com/careers',
+                'Cyient': 'https://www.cyient.com/careers',
+                'KPIT Technologies': 'https://www.kpit.com/careers'
+            };
+
+            // ------------------------------------------------------------
+            // 2.  JOB DATA – using real companies and their careers URLs
+            // ------------------------------------------------------------
+            const JOBS = [
+                // Software Development
+                { id: 1, title: 'Senior Full‑Stack Developer', company: 'Tata Consultancy Services', category: 'Software Development', description: 'Build enterprise web applications using Java, React, and cloud services.' },
+                { id: 2, title: 'Frontend Engineer (React)', company: 'Infosys', category: 'Software Development', description: 'Develop responsive, high‑performance user interfaces for global clients.' },
+                { id: 3, title: 'Backend Developer (Python)', company: 'Wipro', category: 'Software Development', description: 'Design and maintain scalable microservices and APIs.' },
+                { id: 4, title: 'DevOps Engineer', company: 'HCLTech', category: 'Software Development', description: 'Automate CI/CD pipelines and manage cloud infrastructure.' },
+                { id: 5, title: 'Mobile App Developer (Flutter)', company: 'Tech Mahindra', category: 'Software Development', description: 'Build cross‑platform mobile applications for iOS and Android.' },
+                { id: 6, title: 'Full‑Stack .NET Developer', company: 'Accenture', category: 'Software Development', description: 'Develop end‑to‑end solutions using .NET Core, Angular, and Azure.' },
+                { id: 7, title: 'Data Engineer', company: 'Cognizant', category: 'Software Development', description: 'Build data pipelines and ETL processes using Spark and Hadoop.' },
+
+                // Testing / QA
+                { id: 8, title: 'QA Automation Engineer (Selenium)', company: 'Capgemini', category: 'Testing / QA', description: 'Automate functional and regression tests for web applications.' },
+                { id: 9, title: 'Performance Test Engineer', company: 'DXC Technology', category: 'Testing / QA', description: 'Design and execute load/performance tests using JMeter.' },
+                { id: 10, title: 'Manual QA Tester', company: 'Kyndryl', category: 'Testing / QA', description: 'Execute test cases, report bugs, and verify fixes.' },
+                { id: 11, title: 'Test Lead', company: 'LTIMindtree', category: 'Testing / QA', description: 'Lead a team of testers and drive quality assurance strategies.' },
+
+                // Technical Support
+                { id: 12, title: 'Technical Support Specialist', company: 'Mphasis', category: 'Technical Support', description: 'Provide advanced troubleshooting for enterprise software and hardware.' },
+                { id: 13, title: 'Network Support Engineer', company: 'Persistent Systems', category: 'Technical Support', description: 'Monitor and resolve network issues for global clients.' },
+                { id: 14, title: 'IT Helpdesk Analyst', company: 'Birlasoft', category: 'Technical Support', description: 'Handle L1/L2 support requests and escalate complex issues.' },
+
+                // Customer Support
+                { id: 15, title: 'Customer Service Representative', company: 'Coforge', category: 'Customer Support', description: 'Handle inbound calls, emails, and chat to resolve customer issues.' },
+                { id: 16, title: 'Client Success Specialist', company: 'Hexaware Technologies', category: 'Customer Support', description: 'Build strong client relationships and ensure satisfaction.' },
+                { id: 17, title: 'Helpdesk Associate', company: 'Zensar Technologies', category: 'Customer Support', description: 'Provide first‑level support for product inquiries and troubleshooting.' },
+
+                // Non-Voice Process
+                { id: 18, title: 'Chat Support Executive', company: 'Sonata Software', category: 'Non-Voice Process', description: 'Provide real‑time chat assistance to customers worldwide.' },
+                { id: 19, title: 'Email Support Specialist', company: 'Virtusa', category: 'Non-Voice Process', description: 'Manage email correspondence and resolve customer queries promptly.' },
+                { id: 20, title: 'Back‑Office Operations Associate', company: 'UST', category: 'Non-Voice Process', description: 'Process orders, handle data entry, and support administrative tasks.' },
+
+                // Data Entry
+                { id: 21, title: 'Data Entry Operator', company: 'EPAM Systems', category: 'Data Entry', description: 'Accurately enter and update data into internal systems.' },
+                { id: 22, title: 'Data Processing Specialist', company: 'GlobalLogic', category: 'Data Entry', description: 'Process large volumes of data with high attention to detail.' },
+                { id: 23, title: 'Junior Data Analyst', company: 'Thoughtworks', category: 'Data Entry', description: 'Assist in data cleaning, validation, and basic reporting.' },
+
+                // Business Analyst
+                { id: 24, title: 'Business Analyst', company: 'IBM Consulting', category: 'Business Analyst', description: 'Gather requirements, analyse processes, and propose IT solutions.' },
+                { id: 25, title: 'Process Analyst', company: 'Deloitte', category: 'Business Analyst', description: 'Identify process improvements and drive operational efficiency.' },
+                { id: 26, title: 'Systems Analyst', company: 'EY', category: 'Business Analyst', description: 'Bridge business needs with technical implementation.' },
+
+                // BPO / KPO
+                { id: 27, title: 'BPO Associate', company: 'PwC', category: 'BPO / KPO', description: 'Manage customer interactions and back‑office processes for global clients.' },
+                { id: 28, title: 'KPO Research Analyst', company: 'KPMG', category: 'BPO / KPO', description: 'Conduct market research and provide analytical support.' },
+                { id: 29, title: 'Process Associate (F&A)', company: 'McKinsey & Company', category: 'BPO / KPO', description: 'Handle finance and accounting processes for international clients.' },
+
+                // HR & Recruitment
+                { id: 30, title: 'HR Coordinator', company: 'Boston Consulting Group', category: 'HR & Recruitment', description: 'Support HR operations, onboarding, and employee engagement.' },
+                { id: 31, title: 'Recruitment Specialist', company: 'Bain & Company', category: 'HR & Recruitment', description: 'Source, screen, and hire top talent across multiple roles.' },
+                { id: 32, title: 'Talent Acquisition Partner', company: 'Genpact', category: 'HR & Recruitment', description: 'Manage full‑cycle recruitment for technical and non‑tech positions.' },
+
+                // Digital Marketing
+                { id: 33, title: 'SEO Specialist', company: 'Concentrix', category: 'Digital Marketing', description: 'Optimise website content and improve search engine rankings.' },
+                { id: 34, title: 'Social Media Manager', company: 'Teleperformance', category: 'Digital Marketing', description: 'Manage social channels, create content, and analyse performance.' },
+                { id: 35, title: 'Content Marketing Strategist', company: 'Foundever', category: 'Digital Marketing', description: 'Develop and execute content strategies for digital campaigns.' },
+                { id: 36, title: 'Digital Marketing Analyst', company: 'Sutherland', category: 'Digital Marketing', description: 'Analyse campaign performance and optimise ROI across channels.' },
+
+                // Extra jobs to cover more companies
+                { id: 37, title: 'Cloud Solutions Architect', company: 'WNS Global Services', category: 'Software Development', description: 'Design cloud‑native solutions on AWS and Azure.' },
+                { id: 38, title: 'Security Analyst', company: 'EXL Service', category: 'Technical Support', description: 'Monitor security incidents and implement protective measures.' },
+                { id: 39, title: 'Data Entry Clerk', company: 'Firstsource', category: 'Data Entry', description: 'Maintain accurate data records and assist with documentation.' },
+                { id: 40, title: 'HR Generalist', company: 'HGS', category: 'HR & Recruitment', description: 'Manage employee relations, benefits, and performance reviews.' },
+                { id: 41, title: 'QA Lead', company: 'TaskUs', category: 'Testing / QA', description: 'Lead quality assurance efforts and mentor junior testers.' },
+                { id: 42, title: 'Customer Support Team Lead', company: 'Movate', category: 'Customer Support', description: 'Supervise a support team and ensure service level agreements.' },
+            ];
+
+            // ------------------------------------------------------------
+            // 3.  CATEGORIES (exactly these 10)
+            // ------------------------------------------------------------
+            const CATEGORIES = [
+                'Software Development',
+                'Testing / QA',
+                'Technical Support',
+                'Customer Support',
+                'Non-Voice Process',
+                'Data Entry',
+                'Business Analyst',
+                'BPO / KPO',
+                'HR & Recruitment',
+                'Digital Marketing'
+            ];
+
+            // ------------------------------------------------------------
+            // 4.  DOM REFS & STATE
+            // ------------------------------------------------------------
+            const searchInput = document.getElementById('searchInput');
+            const categoryCheckboxesContainer = document.getElementById('categoryCheckboxes');
+            const jobListContainer = document.getElementById('jobListContainer');
+            const countNumber = document.getElementById('countNumber');
+            const noResultsMessage = document.getElementById('noResultsMessage');
+            const activeFilterTags = document.getElementById('activeFilterTags');
+            const clearAllBtn = document.getElementById('clearAllBtn');
+
+            let searchTerm = '';
+            const selectedCategories = new Set();
+
+            // ------------------------------------------------------------
+            // 5.  RENDER CHECKBOXES
+            // ------------------------------------------------------------
+            function renderCheckboxes() {
+                let html = '';
+                CATEGORIES.forEach(cat => {
+                    const checked = selectedCategories.has(cat) ? 'checked' : '';
+                    html += `
+                        <div class="form-check">
+                            <input class="form-check-input category-checkbox" type="checkbox"
+                                   value="${cat}" id="cat_${CSS.escape(cat)}" ${checked} />
+                            <label class="form-check-label" for="cat_${CSS.escape(cat)}">
+                                ${cat}
+                            </label>
+                        </div>
+                    `;
+                });
+                categoryCheckboxesContainer.innerHTML = html;
+
+                document.querySelectorAll('.category-checkbox').forEach(cb => {
+                    cb.addEventListener('change', function() {
+                        const cat = this.value;
+                        if (this.checked) selectedCategories.add(cat);
+                        else selectedCategories.delete(cat);
+                        applyFilters();
+                    });
+                });
+            }
+
+            // ------------------------------------------------------------
+            // 6.  FILTER LOGIC
+            // ------------------------------------------------------------
+            function getFilteredJobs() {
+                const term = searchTerm.trim().toLowerCase();
+                return JOBS.filter(job => {
+                    let matchesSearch = true;
+                    if (term) {
+                        const inTitle = job.title.toLowerCase().includes(term);
+                        const inCompany = job.company.toLowerCase().includes(term);
+                        const inDesc = job.description.toLowerCase().includes(term);
+                        matchesSearch = inTitle || inCompany || inDesc;
+                    }
+                    let matchesCategory = true;
+                    if (selectedCategories.size > 0) {
+                        matchesCategory = selectedCategories.has(job.category);
+                    }
+                    return matchesSearch && matchesCategory;
+                });
+            }
+
+            // ------------------------------------------------------------
+            // 7.  RENDER JOBS
+            // ------------------------------------------------------------
+            function renderJobs() {
+                const filtered = getFilteredJobs();
+                const count = filtered.length;
+                countNumber.textContent = count;
+
+                if (count === 0) {
+                    noResultsMessage.classList.remove('d-none');
+                } else {
+                    noResultsMessage.classList.add('d-none');
+                }
+
+                if (count === 0) {
+                    jobListContainer.innerHTML = '';
+                    activeFilterTags.innerHTML = '';
+                    return;
+                }
+
+                let cardsHtml = '';
+                filtered.forEach(job => {
+                    const url = COMPANY_URLS[job.company] || '#';
+                    cardsHtml += `
+                        <div class="job-card" data-job-id="${job.id}">
+                            <div class="job-info">
+                                <div class="job-title">${escapeHtml(job.title)}</div>
+                                <div class="job-meta">
+                                    <span class="company"><i class="fas fa-building me-1"></i>${escapeHtml(job.company)}</span>
+                                    <span class="category-badge">${escapeHtml(job.category)}</span>
+                                    <span class="text-muted small"><i class="far fa-file-alt me-1"></i>${escapeHtml(job.description)}</span>
+                                </div>
+                            </div>
+                            <div class="job-action">
+                                <a href="${url}" target="_blank" rel="noopener noreferrer" class="btn-apply">
+                                    <i class="fas fa-external-link-alt"></i> Apply Now
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                jobListContainer.innerHTML = cardsHtml;
+                renderActiveTags();
+            }
+
+            // ------------------------------------------------------------
+            // 8.  ACTIVE FILTER TAGS
+            // ------------------------------------------------------------
+            function renderActiveTags() {
+                const tags = [];
+                const hasSearch = searchTerm.trim() !== '';
+                const hasCategories = selectedCategories.size > 0;
+
+                if (!hasSearch && !hasCategories) {
+                    activeFilterTags.innerHTML = '<span class="text-muted small" style="color: var(--color-dark) !important; opacity: 0.5;">No active filters</span>';
+                    return;
+                }
+
+                if (hasSearch) {
+                    tags.push(`
+                        <span class="active-filter-tag">
+                            <i class="fas fa-search"></i> "${escapeHtml(searchTerm.trim())}"
+                            <span class="remove-tag" data-type="search" title="Clear search">
+                                <i class="fas fa-times-circle"></i>
+                            </span>
+                        </span>
+                    `);
+                }
+
+                if (hasCategories) {
+                    const sorted = Array.from(selectedCategories).sort();
+                    sorted.forEach(cat => {
+                        tags.push(`
+                            <span class="active-filter-tag">
+                                <i class="fas fa-tag"></i> ${escapeHtml(cat)}
+                                <span class="remove-tag" data-type="category" data-category="${CSS.escape(cat)}" title="Remove filter">
+                                    <i class="fas fa-times-circle"></i>
+                                </span>
+                            </span>
+                        `);
+                    });
+                }
+
+                activeFilterTags.innerHTML = tags.join('');
+
+                activeFilterTags.querySelectorAll('.remove-tag').forEach(el => {
+                    el.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const type = this.dataset.type;
+                        if (type === 'search') {
+                            searchInput.value = '';
+                            searchTerm = '';
+                            applyFilters();
+                        } else if (type === 'category') {
+                            const cat = this.dataset.category;
+                            if (cat) {
+                                const cb = document.querySelector(`.category-checkbox[value="${CSS.escape(cat)}"]`);
+                                if (cb) {
+                                    cb.checked = false;
+                                    selectedCategories.delete(cat);
+                                    applyFilters();
+                                }
+                            }
+                        }
+                    });
+                });
+            }
+
+            // ------------------------------------------------------------
+            // 9.  APPLY FILTERS
+            // ------------------------------------------------------------
+            function applyFilters() {
+                renderJobs();
+                document.querySelectorAll('.category-checkbox').forEach(cb => {
+                    cb.checked = selectedCategories.has(cb.value);
+                });
+            }
+
+            // ------------------------------------------------------------
+            // 10. UTILITY
+            // ------------------------------------------------------------
+            function escapeHtml(str) {
+                if (!str) return '';
+                const div = document.createElement('div');
+                div.textContent = str;
+                return div.innerHTML;
+            }
+
+            // ------------------------------------------------------------
+            // 11. EVENT LISTENERS
+            // ------------------------------------------------------------
+            searchInput.addEventListener('input', function() {
+                searchTerm = this.value;
+                applyFilters();
+            });
+
+            clearAllBtn.addEventListener('click', function() {
+                searchInput.value = '';
+                searchTerm = '';
+                document.querySelectorAll('.category-checkbox').forEach(cb => {
+                    cb.checked = false;
+                });
+                selectedCategories.clear();
+                applyFilters();
+            });
+
+            // ------------------------------------------------------------
+            // 12. INIT
+            // ------------------------------------------------------------
+            renderCheckboxes();
+            applyFilters();
+
+            console.log('✅ Offers Hub ready!');
+            console.log('📊 Colors: #363636, #242f40, #cca43b, #e5e5e5');
+            console.log('🔤 Font: Math Sans stack');
+        })();
+    </script>
+
+    <!-- Bootstrap 5 JS Bundle (optional) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+</body>
+</html>
